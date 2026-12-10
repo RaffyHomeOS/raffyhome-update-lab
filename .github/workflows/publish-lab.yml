@@ -89,7 +89,7 @@ jobs:
                 --label "org.opencontainers.image.source=https://github.com/$GH_REPO" \
                 --label "org.opencontainers.image.description=Synthetic test fixture only, not Raffy Home" \
                 -f "$file" -t "$tag" "$service"
-              docker push "$tag" | tee "push-$service-$version.log"
+              docker push --platform linux/amd64 "$tag" | tee "push-$service-$version.log"
               digest=$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}).*/\1/p' "push-$service-$version.log" | tail -n 1)
               [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
               printf '%s@%s\n' "$prefix-$service" "$digest" > "$service-$version.ref"
